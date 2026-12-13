@@ -49,16 +49,42 @@
         "code": true,
         "cowork": true
       }
+    },
+    {
+      "adaptation_class": "mechanical",
+      "evidence_level": "source-inspected",
+      "kind": "hook-script",
+      "notes": "door wrapper (lib/door kit) fronting nudge.sh; hooks.json routes through it so the hook works or prints ONE reason at the dependency floor",
+      "path": "hooks/mt-door",
+      "surfaces": {
+        "chat": false,
+        "code": true,
+        "cowork": true
+      }
+    },
+    {
+      "adaptation_class": "mechanical",
+      "evidence_level": "source-inspected",
+      "kind": "hook-script",
+      "notes": "POSIX sh library sourced by hooks/mt-door (door kit vendored from run-to-completion; host copy drift-checked by rtc-ship's door-kit gate via lib/door/door-kit.json sha256 manifest)",
+      "path": "lib/door/door.sh",
+      "surfaces": {
+        "chat": false,
+        "code": true,
+        "cowork": true
+      }
     }
   ],
   "files": {
-    ".claude-plugin/plugin.json": "f890fc4da2a025d33b8fa29a84b30ecc30c3385c55701b5cd32f7e58a13d7ba7",
-    "hooks/hooks.json": "c8934e1793d3f85e66ef7a45ccdc645f551421bd75384c2b33b28e723baf4588",
-    "hooks/nudge.sh": "fffb51967454d497c29074fc7cd2e72bf831c22f4883b52c42390f33dedd1be5",
+    ".claude-plugin/plugin.json": "ea142fb968251e71d101628b1ee9d6b04edd703f7b01ec4d08871bf8dadb4ed9",
+    "hooks/hooks.json": "05fc0b30e04a911f16c2545a7fada2a3ba8cbef46b36a4bf360aab3a43cbee48",
+    "hooks/mt-door": "0c7fff8ee1914ac59329fd1938c74201a33e86f915feb35bf64b3c637bae76a4",
+    "hooks/nudge.sh": "f795cefb73d415509ab35a3f2865c597f10a5fca2a55ad07b5beee05aacbc400",
+    "lib/door/door.sh": "201756023b6f6f489c66aada975f29ab7f9c244fd1d2e8fdaee66285ad076aaf",
     "skills/measure-twice/SKILL.md": "650e9e228c03fc3fbb285394884e3952db85ad1df527eedaca1c2dd0c462c817"
   },
   "schema": "haiggoh-portable-build/1",
-  "source_commit": "e39797f0da51b694a220eb542f7ae90d5fc3a445",
+  "source_commit": "4a3b6da8e451cc5e57a2a6a95fcf36234199b507",
   "source_repo": "haiggoh/measure-twice",
   "transform_version": "1"
 }

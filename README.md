@@ -53,6 +53,22 @@ owns *after* you build: document what you installed, and bump the version of any
 published artifact you changed. Install both for the full loop; neither depends on the
 other to work.
 
+## Requirements and floor
+
+| Feature | Needs | On the floor (bash 3.2, no CLT, Python 3.9) | Root-free route if missing |
+|---|---|---|---|
+| SessionStart nudge hook (`hooks/mt-door` → `hooks/nudge.sh`) | bash ≥ 3.2 | WORKS — pure bash, no python/jq/network; reason path prints ONE line once per session, exit 0 | bash ships with macOS and common Linux images; on a minimal image `brew install bash` (or your distro's user-level package route) |
+| `measure-twice` skill | none | WORKS (instruction file) | — |
+| `scripts/build-portable.py`, pytest suite | python3 + pytest | dev tooling, not a user-facing door — runs on dev machines only | pipx / uv per the dev tool's own docs |
+
+The hook door is routed through the vendored door kit (`lib/door/door.sh`, drift-checked by
+rtc-ship's `door-kit check` gate). Door tests: `sh tests/test_doors.sh` (also the
+`shell_floor: "3.2"` floor test in `rtc-ship.json`).
+
+**Full compatibility at the floor: yes** — the repo's one user-facing door probes WORKS at
+the base floor (no CLT) and the CLT floor; with no bash at all it degrades to one visible
+reason per session and never downloads or installs anything.
+
 ## License
 
 MIT © Heiko Brantsch

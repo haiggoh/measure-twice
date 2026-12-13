@@ -1,5 +1,33 @@
 # Changelog
 
+## [0.2.7] — 2026-12-13 — dependency floor: hook door routed through the door kit
+
+- Fixed the floor crash from the rollout audit (`hooks/nudge.sh: line 25: TMPDIR: unbound
+  variable` — bash 3.2 + `set -u`, `TMPDIR` unset): the nudge text now uses
+  `${TMPDIR:-/tmp}`. The hook is the repo's one user-facing door and must run at the
+  dependency floor (bash 3.2, no CLT, no python3).
+- New `hooks/mt-door` (POSIX sh) fronts `hooks/nudge.sh`; `hooks/hooks.json` routes through
+  it (`sh <mt-door> <nudge.sh>`). It sources the vendored door kit (`lib/door/door.sh`,
+  checksum-pinned in `lib/door/door-kit.json`), needs no external binaries in its failure
+  path, and if bash is missing prints ONE reason naming the dependency and a root-free
+  install route — once per session, stdout, exit 0 — and never downloads or installs
+  anything itself.
+- New `tests/test_doors.sh`: probes the routed door and the raw entry at the base floor via
+  `floor-sandbox.sh macos --probe` and asserts WORKS/REASON (never CRASH/SILENT, never a
+  skip); pins the reason path (one line, once per session, exit 0, a stub curl never
+  invoked) and `--help`. rtc-ship declares `shell_floor: "3.2"` with
+  `shell_floor_test_cmd: sh tests/test_doors.sh` — the `shell floor (bash 3.2)` gate passed
+  (receipt 2026-12-13), and the fan-out gate (obs 0241) now gets one lowercase
+  `N passed, N failed` result line per shell suite (test_hook.sh, test_skill_yaml.sh,
+  test_doors.sh; exit logic unchanged).
+- New `bin/door-kit` shim (rtc-ship's `door-kit check` gate: pass) and `.rtc/post-bump.sh`
+  (regenerates `portable/` after a version bump — portable/.claude-plugin/plugin.json is a
+  verbatim manifest copy). `build-portable.py` carries `hooks/mt-door` + `lib/door/door.sh`
+  into the committed portable tree (COMPONENTS updated).
+- README gains `## Requirements and floor` (feature | needs | on the floor | root-free
+  route + verdict line). Full compatibility at the floor: **yes** — base-floor probes of the
+  routed door: WORKS at base and CLT floors (previously CRASH at both).
+
 ## [0.2.6] — 2026-11-14
 
 ### Added — Phase 2 pilot: committed portable package (COORDINATION C1/C2)

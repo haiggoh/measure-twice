@@ -5,6 +5,8 @@
   "manifest": ".claude-plugin/plugin.json",
   "changelog": "CHANGELOG.md",
   "test_cmd": "bash tests/test_hook.sh && bash tests/test_skill_yaml.sh && PY=\"$(command -v python3)\"; \"$PY\" -c \"import pytest\" 2>/dev/null || PY=\"$HOME/.local/pipx/venvs/pytest/bin/python\"; \"$PY\" -m pytest -q tests/test_portable.py",
+  "shell_floor": "3.2",
+  "shell_floor_test_cmd": "sh tests/test_doors.sh",
   "refresh_plugin": "measure-twice",
   "require_default_branch_checkout": true
 }

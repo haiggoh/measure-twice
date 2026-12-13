@@ -1,0 +1,75 @@
+#!/bin/sh
+# mt-door — door wrapper for measure-twice's SessionStart nudge hook (lib/door kit; see
+# README "Requirements and floor"). The real entry stays hooks/nudge.sh; this wrapper adds
+# the floor check in front of it: /bin/sh + bash 3.2 safe, and it NEVER downloads or
+# installs anything itself — a missing dependency prints ONE reason once per session
+# (stdout, exit 0, so the session never breaks; the nudge is non-critical by design).
+#
+# Usage:  mt-door [--hook] <entry.sh> [args...]
+#   --hook     accepted for kit parity; this door is always non-interactive (its only
+#              caller is hooks.json)
+#   -h, --help this usage
+#   <entry.sh> the real entry, relative to the repo root or absolute
+#   [args...]  forwarded to the entry
+# shellcheck shell=sh
+set -u
+
+usage() {
+  cat <<'EOF'
+Usage: mt-door [--hook] <entry.sh> [args...]
+
+Door wrapper for measure-twice's SessionStart hook (lib/door kit).
+  --hook        accepted (this door is always non-interactive)
+  -h, --help    this usage
+  <entry.sh>    the real entry, relative to the repo root or absolute
+  [args...]     forwarded to the entry
+EOF
+}
+
+# ROOT resolution with pure builtins: a door must not depend on dirname/readlink being on
+# PATH (a bare floor PATH has neither; readlink is only needed through a symlink).
+SELF=$0
+while [ -L "$SELF" ] && command -v readlink >/dev/null 2>&1; do
+  LINK=$(readlink "$SELF")
+  case $LINK in
+    /*) SELF=$LINK ;;
+    */*) SELF=${SELF%/*}/$LINK ;;
+    *) SELF=$LINK ;;
+  esac
+done
+case $SELF in
+  */*) SELF_DIR=${SELF%/*} ;;
+  *)   SELF_DIR=. ;;
+esac
+ROOT=$(cd "$SELF_DIR/.." && pwd)
+# shellcheck disable=SC1091  # sourced at runtime from the resolved repo root
+. "$ROOT/lib/door/door.sh"
+
+# shellcheck disable=SC2034  # read by the sourced door.sh helpers
+DOOR_PROG=measure-twice
+
+case ${1:-} in
+  --hook) shift ;;
+  -h|--help) usage; exit 0 ;;
+  --*) usage >&2; exit 2 ;;
+esac
+ENTRY=${1:-}
+if [ -z "$ENTRY" ]; then usage >&2; exit 2; fi
+shift
+case $ENTRY in /*) ;; *) ENTRY=$ROOT/$ENTRY ;; esac
+if [ ! -f "$ENTRY" ]; then
+  printf 'mt-door: entry not found: %s\n' "$ENTRY" >&2
+  exit 2
+fi
+
+# Dependency: bash (the entry's interpreter; bash 3.2 is the floor, nothing newer needed).
+if command -v bash >/dev/null 2>&1; then
+  exec bash "$ENTRY" "$@"
+fi
+
+REASON="measure-twice: the SessionStart nudge needs bash (>= 3.2) — macOS and common Linux images ship it; on a minimal image install it without admin rights (e.g. brew install bash, or your distro's user-level package route)"
+# Once per session, to STDOUT with exit 0: a hook's stdout with exit 0 is displayed (never
+# breaks the session), and the floor probe classifies it WORKS, not SILENT (cc-door pattern).
+# Marker key is pure-builtin (${var##*/}); tr/dirname are not on a bare floor PATH.
+door_once "bash-${ENTRY##*/}" "$REASON" 2>&1
+exit 0

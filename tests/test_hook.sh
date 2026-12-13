@@ -46,4 +46,6 @@ ctx "$OUT" | /usr/bin/grep -qi "launch agent"; check $? "launchd case still cove
 ctx "$OUT" | /usr/bin/grep -qi "cron job"; check $? "cron case still covered"
 
 echo; echo "PASS=$pass FAIL=$fail"
+# rtc-ship's fan-out gate (obs 0241) counts one lowercase 'N passed, N failed' line per suite file
+echo "$pass passed, $fail failed"
 [ "$fail" -eq 0 ]

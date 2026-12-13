@@ -55,7 +55,9 @@ ZIP_EPOCH = (1980, 1, 1, 0, 0, 0)                 # fixed zip timestamps: byte-s
 COPY_FILES = [
     ".claude-plugin/plugin.json",
     "hooks/hooks.json",
+    "hooks/mt-door",
     "hooks/nudge.sh",
+    "lib/door/door.sh",
     "skills/measure-twice/SKILL.md",
 ]
 
@@ -78,6 +80,17 @@ COMPONENTS = [
      "adaptation_class": "native-unchanged", "evidence_level": "source-inspected",
      "surfaces": {"chat": False, "cowork": True, "code": True},
      "notes": "bash 3.2, stateless, references ${CLAUDE_PLUGIN_ROOT} only — portable as-is"},
+    {"path": "hooks/mt-door", "kind": "hook-script",
+     "adaptation_class": "mechanical", "evidence_level": "source-inspected",
+     "surfaces": {"chat": False, "cowork": True, "code": True},
+     "notes": "door wrapper (lib/door kit) fronting nudge.sh; hooks.json routes through it "
+              "so the hook works or prints ONE reason at the dependency floor"},
+    {"path": "lib/door/door.sh", "kind": "hook-script",
+     "adaptation_class": "mechanical", "evidence_level": "source-inspected",
+     "surfaces": {"chat": False, "cowork": True, "code": True},
+     "notes": "POSIX sh library sourced by hooks/mt-door (door kit vendored from "
+              "run-to-completion; host copy drift-checked by rtc-ship's door-kit gate "
+              "via lib/door/door-kit.json sha256 manifest)"},
 ]
 
 
