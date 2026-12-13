@@ -76,7 +76,7 @@
     }
   ],
   "files": {
-    ".claude-plugin/plugin.json": "ea142fb968251e71d101628b1ee9d6b04edd703f7b01ec4d08871bf8dadb4ed9",
+    ".claude-plugin/plugin.json": "e5542314f5acbec46c7b2a3a73ea4d2d3a17d12d89ec65514bd02cd12784d377",
     "hooks/hooks.json": "05fc0b30e04a911f16c2545a7fada2a3ba8cbef46b36a4bf360aab3a43cbee48",
     "hooks/mt-door": "0c7fff8ee1914ac59329fd1938c74201a33e86f915feb35bf64b3c637bae76a4",
     "hooks/nudge.sh": "f795cefb73d415509ab35a3f2865c597f10a5fca2a55ad07b5beee05aacbc400",
@@ -84,7 +84,7 @@
     "skills/measure-twice/SKILL.md": "650e9e228c03fc3fbb285394884e3952db85ad1df527eedaca1c2dd0c462c817"
   },
   "schema": "haiggoh-portable-build/1",
-  "source_commit": "4a3b6da8e451cc5e57a2a6a95fcf36234199b507",
+  "source_commit": "e336149a2eda53428a10ad80a1ae0efe30021e0a",
   "source_repo": "haiggoh/measure-twice",
   "transform_version": "1"
 }

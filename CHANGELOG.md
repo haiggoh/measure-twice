@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.8] — 2026-12-13 — door-kit shim no longer loops on itself
+
+### Fixed
+- **`bin/door-kit` can no longer exec itself.** The shim ended in a bare `exec door-kit "$@"`. When it, or another plugin's identical shim, came first on PATH, it re-exec'd itself forever, and a ship's `door-kit check` gate hung with no output (2026-12-13: 17 min). It is now a verbatim copy of run-to-completion's `install/door-kit-shim.sh` (1.16.1). That shim skips its own directory and every shim on PATH, execs the real tool, and exits 127 with one line when only shims are found.
+
 ## [0.2.7] — 2026-12-13 — dependency floor: hook door routed through the door kit
 
 - Fixed the floor crash from the rollout audit (`hooks/nudge.sh: line 25: TMPDIR: unbound
